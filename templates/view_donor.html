@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Blood Bank</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="../static/css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top premium-navbar">
+<div class="container">
+
+<!-- LOGO -->
+<a class="navbar-brand d-flex align-items-center" href="/">
+    <span class="logo-icon">🩸</span>
+    <span class="logo-text ms-2">Blood Bank</span>
+</a>
+
+<!-- TOGGLER -->
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+<!-- MENU -->
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto align-items-center">
+
+<li class="nav-item">
+    <a href="/admin" class="nav-link ">Home</a>
+</li>
+
+<li class="nav-item">
+    <a href="/view_donor" class="nav-link active">Donor</a>
+</li>
+
+<!-- CTA BUTTON -->
+<li class="nav-item ms-3">
+    <a href="/logout" class="btn btn-donate">Logout</a>
+</li>
+
+</ul>
+</div>
+
+</div>
+</nav>
+<!-- HERO -->
+<div class="container mt-5">
+
+  <!-- HEADER -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold text-danger">🩸 Blood Bank Central Authority</h2>
+    <p class="text-muted">Trusted Donor Information System</p>
+  </div>
+
+  <div class="row align-items-center">
+
+    <!-- LEFT IMAGE -->
+    <div class="col-md-4 mb-3">
+      <img src="../static/img/ap.png" class="img-fluid rounded shadow-sm" alt="Blood Donation">
+    </div>
+
+    <!-- RIGHT TABLE -->
+    <div class="col-md-8">
+
+      <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body">
+
+          <h5 class="mb-3 text-primary">📋 Donor List</h5>
+
+          <div class="table-responsive">
+
+            <table class="table table-hover table-bordered align-middle">
+
+              <thead class="table-danger text-center">
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Blood</th>
+                  <th>Gender</th>
+                  <th>DOB</th>
+                  <th>Location</th>
+                  <th>Mobile</th>
+                  <th>Email</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                {% for rs2 in data %}
+                <tr>
+
+                  <td class="text-center">{{ loop.index }}</td>
+
+                  <td>
+                    <strong>{{ rs2[2] }}</strong><br>
+                    <small class="text-muted">{{ rs2[1] }}</small>
+                  </td>
+
+                  <td class="text-center">
+                    <span class="badge bg-danger">
+                      {{ rs2[9] }}
+                    </span>
+                  </td>
+
+                  <td>{{ rs2[3] }}</td>
+                  <td>{{ rs2[4] }}</td>
+
+                  <td>
+                    {{ rs2[5] }}<br>
+                    <small class="text-muted">{{ rs2[8] }}</small>
+                  </td>
+
+                  <td>
+                    <a href="tel:{{ rs2[6] }}" class="text-decoration-none">
+                      📞 {{ rs2[6] }}
+                    </a>
+                  </td>
+
+                  <td>
+                    <a href="mailto:{{ rs2[7] }}" class="text-decoration-none">
+                      ✉ {{ rs2[7] }}
+                    </a>
+                  </td>
+
+                </tr>
+                {% endfor %}
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+<br>
+
+
+<footer class="footer">
+
+<div class="container">
+
+<hr>
+
+<p class="text-center mb-0">
+ Smart Blood Bank | Save Lives ❤️
+</p>
+
+</div>
+
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

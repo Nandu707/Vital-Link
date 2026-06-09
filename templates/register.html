@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Blood Bank</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="../static/css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top premium-navbar">
+<div class="container">
+
+<!-- LOGO -->
+<a class="navbar-brand d-flex align-items-center" href="/">
+    <span class="logo-icon">🩸</span>
+    <span class="logo-text ms-2">Blood Bank</span>
+</a>
+
+<!-- TOGGLER -->
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+<!-- MENU -->
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto align-items-center">
+
+<li class="nav-item">
+    <a href="/" class="nav-link">Home</a>
+</li>
+
+<li class="nav-item">
+    <a href="/login_donor" class="nav-link ">Donor</a>
+</li>
+
+<li class="nav-item">
+    <a href="/login_hos" class="nav-link active">Hospital</a>
+</li>
+
+<li class="nav-item">
+    <a href="/login" class="nav-link ">Admin</a>
+</li>
+
+<!-- CTA BUTTON -->
+<li class="nav-item ms-3">
+    <a href="/login_donor" class="btn btn-donate">Donate Now</a>
+</li>
+
+</ul>
+</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="register-page">
+<div class="container">
+
+<div class="row align-items-stretch">
+
+<!-- LEFT SIDE -->
+<div class="col-md-5 d-flex">
+
+<div id="leftContent" class="left-panel p-4 w-100">
+
+<h3 class="text-danger mb-3">Smart Blood Bank System</h3>
+
+<p class="text-muted">
+Digitally manage blood inventory, donors, and emergency alerts with advanced tracking system.
+</p>
+
+<!-- FEATURE LIST -->
+<div class="mt-4">
+
+<div class="feature-box">
+<i class="fas fa-tint"></i>
+<div>
+<strong>Live Inventory</strong>
+<p>Track blood units in real-time</p>
+</div>
+</div>
+
+<div class="feature-box">
+<i class="fas fa-users"></i>
+<div>
+<strong>Donor Network</strong>
+<p>Connect with nearby donors instantly</p>
+</div>
+</div>
+
+<div class="feature-box">
+<i class="fas fa-bell"></i>
+<div>
+<strong>Emergency Alerts</strong>
+<p>Get urgent notifications</p>
+</div>
+</div>
+
+</div>
+
+<!-- EXTRA CARD -->
+<div class="info-card mt-4">
+<p><i class="fas fa-heart"></i> One donation can save 3 lives</p>
+</div>
+
+<button class="btn btn-location mt-4 w-100" onclick="showMap()">
+<i class="fas fa-map-marker-alt"></i> Select Location on Map
+</button>
+
+</div>
+
+<!-- MAP -->
+<div id="mapContainer" class="w-100" style="display:none;">
+<div id="map"></div>
+<button class="btn btn-success w-100 mt-3" onclick="hideMap()">Confirm Location</button>
+</div>
+
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="col-md-7 d-flex">
+
+<div class="register-card w-100">
+
+<!-- TOP HEADING -->
+<div class="form-header text-center mb-4">
+<h3 class="text-danger">Hospital / Blood Bank Registration</h3>
+<p class="text-muted">Fill details to create your account</p>
+</div>
+{% if msg=="success" %}
+<h5 style="color:#0f5132; background:#e9f7ef; padding:12px 18px; border-radius:8px; border-left:5px solid #28a745; font-weight:500; display:inline-block;">
+✔ Hospital Registered Successfully
+</h5>
+
+<script>
+setTimeout(function () {
+   window.location.href= '/login_hos';
+}, 3000);
+</script>
+{% endif %}
+<form method="post">
+
+<div class="row">
+
+<!-- TYPE -->
+<div class="col-md-6 mb-3">
+<label>Type</label>
+<select class="form-control custom-input" name="utype" required>
+<option value="">Select</option>
+<option>Blood Bank</option>
+<option>Hospital</option>
+</select>
+</div>
+
+<!-- ID (BACKEND SAFE) -->
+<div class="col-md-6 mb-3">
+<label>ID</label>
+<input type="text" name="uname" value="{{uid}}" class="form-control custom-input">
+</div>
+
+<!-- NAME -->
+<div class="col-md-6 mb-3">
+<label>Hospital/Blood Bank Name</label>
+<input type="text" name="name" class="form-control custom-input" required>
+</div>
+
+<!-- MOBILE -->
+<div class="col-md-6 mb-3">
+<label>Mobile</label>
+<input type="number" name="mobile" id="mobile" class="form-control custom-input" onkeyup="check()" required>
+<span id="message"></span>
+</div>
+
+<!-- EMAIL -->
+<div class="col-md-6 mb-3">
+<label>Email</label>
+<input type="email" name="email" class="form-control custom-input" required>
+</div>
+
+<!-- CITY -->
+<div class="col-md-6 mb-3">
+<label>City</label>
+<input type="text" name="city" class="form-control custom-input" required>
+</div>
+
+<!-- LOCATION -->
+<div class="col-md-6 mb-3">
+<label>Location / Area</label>
+<input type="text" name="location" class="form-control custom-input" required>
+</div>
+
+<!-- LAT -->
+<div class="col-md-6 mb-3">
+<label>Latitude</label>
+<input type="text" name="latitude" class="form-control custom-input" required>
+</div>
+
+<!-- LNG -->
+<div class="col-md-6 mb-3">
+<label>Longitude</label>
+<input type="text" name="longitude" class="form-control custom-input" required>
+</div>
+
+<!-- PASSWORD -->
+<div class="col-md-6 mb-3">
+<label>Password</label>
+<input type="password" name="password" id="Password" class="form-control custom-input">
+</div>
+
+<!-- CONFIRM -->
+<!-- <div class="col-md-6 mb-3">
+<label>Confirm Password</label>
+<input type="password" name="confpassword" id="ConfirmPassword" class="form-control custom-input">
+<div id="CheckPasswordMatch"></div>
+</div> -->
+
+</div>
+
+<button class="btn btn-register w-100 mt-3" onclick="return validate()">Register</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+</div>
+</section>
+<br><br>
+
+<footer class="footer">
+
+<div class="container">
+
+<hr>
+
+<p class="text-center mb-0">
+ Smart Blood Bank | Save Lives ❤️
+</p>
+
+</div>
+
+</footer>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+let map, marker;
+
+function showMap() {
+    document.getElementById("leftContent").style.display = "none";
+    document.getElementById("mapContainer").style.display = "block";
+
+    if (!map) {
+
+        map = L.map('map').setView([11.0168, 76.9558], 10);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+        // ✅ AUTO GET CURRENT LOCATION
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function(position) {
+
+                let lat = position.coords.latitude;
+                let lng = position.coords.longitude;
+
+                map.setView([lat, lng], 15);
+
+                marker = L.marker([lat, lng]).addTo(map);
+
+                // Auto-fill form
+                document.querySelector('[name="latitude"]').value = lat.toFixed(6);
+                document.querySelector('[name="longitude"]').value = lng.toFixed(6);
+
+            }, function() {
+                alert("Location access denied. Please allow GPS.");
+            });
+        }
+
+        // CLICK TO CHANGE LOCATION
+        map.on('click', function(e) {
+            let lat = e.latlng.lat;
+            let lng = e.latlng.lng;
+
+            if (marker) map.removeLayer(marker);
+
+            marker = L.marker([lat, lng]).addTo(map);
+
+            document.querySelector('[name="latitude"]').value = lat.toFixed(6);
+            document.querySelector('[name="longitude"]').value = lng.toFixed(6);
+        });
+    }
+
+    setTimeout(() => map.invalidateSize(), 200);
+}
+
+function hideMap() {
+    document.getElementById("mapContainer").style.display = "none";
+    document.getElementById("leftContent").style.display = "block";
+}
+</script>
+		<script src="../static/js/jquery-3.5.1.min.js"></script>
+<script language="javascript">
+function validate()
+{
+	if(document.form1.mobile.value=="")
+	{
+	return false;
+	}
+	if(document.form1.mobile.value.length!=10)
+	{
+	return false;
+	}
+	if(isNaN(document.form1.mobile.value))
+	{
+	return false;
+	}
+	
+	if(document.form1.password.value=="")
+	{
+	return false;
+	}
+	if(document.form1.password.value!=document.form1.confpassword.value)
+	{
+	return false;
+	}
+return true;
+}
+</script>
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

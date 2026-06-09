@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Blood Bank</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="../static/css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top premium-navbar">
+<div class="container">
+
+<!-- LOGO -->
+<a class="navbar-brand d-flex align-items-center" href="/">
+    <span class="logo-icon">🩸</span>
+    <span class="logo-text ms-2">Blood Bank</span>
+</a>
+
+<!-- TOGGLER -->
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+<!-- MENU -->
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto align-items-center">
+
+<li class="nav-item">
+    <a href="/hos_home" class="nav-link active">Home</a>
+</li>
+
+<li class="nav-item">
+    <a href="/hos_donor" class="nav-link ">Search Donar</a>
+</li>
+
+<li class="nav-item">
+    <a href="/hos_req" class="nav-link">Request</a>
+</li>
+
+<!-- CTA BUTTON -->
+<li class="nav-item ms-3">
+    <a href="/logout" class="btn btn-donate">Logout</a>
+</li>
+
+</ul>
+</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
+<div class="profile-page" id="contact">
+<div class="container">
+
+<!-- HEADER -->
+<div class="text-center mb-4">
+<h2 class="title">
+<i class="fas fa-hospital"></i> {{data[1]}}
+</h2>
+<p class="subtitle">Blood Bank / Hospital Information</p>
+</div>
+
+<hr>
+
+<!-- CONTENT -->
+<div class="row justify-content-center">
+
+<div class="col-md-8">
+
+<table class="table clean-table">
+
+<tr>
+<th><i class="fas fa-id-badge"></i> ID</th>
+<td>{{data[6]}}</td>
+</tr>
+
+<tr>
+<th><i class="fas fa-user"></i> Name</th>
+<td>{{data[1]}}</td>
+</tr>
+
+<tr>
+<th><i class="fas fa-phone"></i> Mobile</th>
+<td>{{data[2]}}</td>
+</tr>
+
+<tr>
+<th><i class="fas fa-envelope"></i> Email</th>
+<td>{{data[3]}}</td>
+</tr>
+
+<tr>
+<th><i class="fas fa-map-marker-alt"></i> Location</th>
+<td>{{data[4]}}</td>
+</tr>
+
+<tr>
+<th><i class="fas fa-city"></i> City</th>
+<td>{{data[5]}}</td>
+</tr>
+
+<tr>
+<th><i class="fas fa-info-circle"></i> Status</th>
+<td>
+<span class="status">{{data[8]}}</span>
+</td>
+</tr>
+
+</table>
+
+<!-- ACTION -->
+<div class="text-center mt-4">
+<a href="/add_donor" class="btn action-btn">
+<i class="fas fa-user-plus"></i> Add Donor
+</a>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<footer class="footer">
+
+<div class="container">
+
+<hr>
+
+<p class="text-center mb-0">
+ Smart Blood Bank | Save Lives ❤️
+</p>
+
+</div>
+
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

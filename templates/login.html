@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Blood Bank</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="../static/css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top premium-navbar">
+<div class="container">
+
+<!-- LOGO -->
+<a class="navbar-brand d-flex align-items-center" href="/">
+    <span class="logo-icon">🩸</span>
+    <span class="logo-text ms-2">Blood Bank</span>
+</a>
+
+<!-- TOGGLER -->
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+<!-- MENU -->
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto align-items-center">
+
+<li class="nav-item">
+    <a href="/" class="nav-link">Home</a>
+</li>
+
+<li class="nav-item">
+    <a href="/login_donor" class="nav-link ">Donor</a>
+</li>
+
+<li class="nav-item">
+    <a href="/login_hos" class="nav-link ">Hospital</a>
+</li>
+
+<li class="nav-item">
+    <a href="/login" class="nav-link active">Admin</a>
+</li>
+
+<!-- CTA BUTTON -->
+<li class="nav-item ms-3">
+    <a href="/login_donor" class="btn btn-donate">Donate Now</a>
+</li>
+
+</ul>
+</div>
+
+</div>
+</nav>
+<br><br>
+<!-- HERO -->
+<div class="contact" id="contact">
+<div class="container">
+
+<!-- HEADER -->
+<div class="text-center mb-5">
+<h2 class="admin-title">Central Blood Authority</h2>
+<p class="text-muted">Secure Management & Monitoring System</p>
+</div>
+
+<div class="row align-items-center justify-content-center">
+
+<!-- LEFT SIDE (DASHBOARD STYLE PANEL) -->
+<div class="col-md-6 mb-4 mb-md-0">
+
+<div class="admin-panel p-4">
+
+<h4 class="mb-3">System Overview</h4>
+
+<div class="admin-feature">
+<i class="fas fa-database"></i>
+<div>
+<strong>Centralized Data</strong>
+<p>Manage all hospitals & donor records</p>
+</div>
+</div>
+
+<div class="admin-feature">
+<i class="fas fa-chart-line"></i>
+<div>
+<strong>Analytics Dashboard</strong>
+<p>Real-time blood usage & demand tracking</p>
+</div>
+</div>
+
+<div class="admin-feature">
+<i class="fas fa-shield-alt"></i>
+<div>
+<strong>Secure Access</strong>
+<p>Authorized personnel only system</p>
+</div>
+</div>
+
+<!-- STATUS BOX -->
+<div class="status-box mt-4">
+<h5>System Status</h5>
+<p><span class="dot"></span> All Services Operational</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT SIDE (LOGIN CARD - DIFFERENT STYLE) -->
+<div class="col-md-5">
+
+<div class="admin-login-card">
+
+<!-- TOP HEADER -->
+<div class="admin-card-header text-center mb-3">
+    <i class="fas fa-user-shield"></i>
+    <h4>Admin Login</h4>
+    <p class="text-muted">Access central control panel</p>
+</div>
+
+{% if act=="wrong" %}
+<div class="alert alert-danger text-center">
+Invalid User!
+</div>
+{% endif %}
+
+<form method="post">
+
+<!-- USERNAME -->
+<div class="form-group mb-3 position-relative">
+    <i class="fas fa-user input-icon"></i>
+    <input type="text" name="uname" class="form-control custom-input" placeholder="Enter Username">
+</div>
+
+<!-- PASSWORD -->
+<div class="form-group mb-2 position-relative">
+    <i class="fas fa-lock input-icon"></i>
+    <input type="password" name="pass" class="form-control custom-input" placeholder="Enter Password">
+</div>
+
+<!-- BUTTON -->
+<button type="submit" name="btn" class="btn btn-admin w-100 mb-3">
+    <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+</button>
+
+<!-- DIVIDER -->
+<div class="divider text-center mb-3">
+    <span>Secure Access</span>
+</div>
+
+<!-- SECURITY INFO -->
+<div class="security-info text-center">
+    <p><i class="fas fa-shield-alt"></i> Protected System</p>
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+</div>
+<br><br>
+
+<footer class="footer">
+
+<div class="container">
+
+<hr>
+
+<p class="text-center mb-0">
+ Smart Blood Bank | Save Lives ❤️
+</p>
+
+</div>
+
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

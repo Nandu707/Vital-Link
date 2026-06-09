@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Blood Bank</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="../static/css/styles.css" rel="stylesheet">
+<style>
+ /* PAGE BACKGROUND */
+.contact {
+    padding: 40px 0;
+    background: linear-gradient(135deg,#fff5f5,#f9fafc,#eef1f4);
+}
+
+/* HEADER */
+.default-heading h2 {
+    font-weight: 700;
+    color: #b30000;
+    letter-spacing: 1px;
+}
+
+/* MAP BOX */
+#map {
+    width: 100%;
+    height: 420px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    border: 3px solid #fff;
+}
+
+/* RIGHT SIDE TITLE */
+h3 {
+    color: #b30000;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+/* TABLE HEADER */
+table th {
+    background: linear-gradient(135deg,#b30000,#ff4d4d);
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* TABLE BODY */
+table td {
+    padding: 10px;
+    font-size: 14px;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+/* HOVER EFFECT */
+table tr:hover {
+    background: #fff5f5;
+    transition: 0.3s;
+}
+
+/* STATUS COLORS */
+td a {
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* BUTTON STYLE */
+a[href*="donate"] {
+    background: #28a745;
+    color: white !important;
+    padding: 5px 10px;
+    border-radius: 6px;
+    display: inline-block;
+    font-size: 13px;
+}
+
+a[href*="donate"]:hover {
+    background: #218838;
+}
+
+/* REJECT */
+td:contains("Rejected") {
+    color: red;
+    font-weight: 500;
+}
+
+/* WAIT */
+td:contains("Wait") {
+    color: orange;
+}
+
+/* SUCCESS TEXT */
+.alert-success {
+    background: #d4edda;
+    padding: 10px;
+    border-radius: 6px;
+    color: #155724;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width:768px){
+    #map {
+        height: 300px;
+        margin-bottom: 20px;
+    }
+}
+
+/* MODAL BACKGROUND */
+.track-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+/* MODAL BOX */
+.track-content {
+    background: #fff;
+    margin: 5% auto;
+    padding: 20px;
+    width: 75%;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* MAP */
+#liveMap {
+    width: 100%;
+    height: 450px;
+    border-radius: 10px;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+    float: right;
+    font-size: 26px;
+    cursor: pointer;
+    color: #b30000;
+}
+.close-btn:hover {
+    color: black;
+}
+
+.track-modal {
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.track-content {
+    background: #fff;
+    margin: 5% auto;
+    padding: 20px;
+    width: 70%;
+    border-radius: 10px;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 25px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top premium-navbar">
+<div class="container">
+
+<!-- LOGO -->
+<a class="navbar-brand d-flex align-items-center" href="/">
+    <span class="logo-icon">🩸</span>
+    <span class="logo-text ms-2">Blood Bank</span>
+</a>
+
+<!-- TOGGLER -->
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+<!-- MENU -->
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto align-items-center">
+
+<li class="nav-item">
+    <a href="/hos_home" class="nav-link ">Home</a>
+</li>
+
+<li class="nav-item">
+    <a href="/hos_donor" class="nav-link ">Search Donar</a>
+</li>
+
+<li class="nav-item">
+    <a href="/hos_req" class="nav-link active">Request</a>
+</li>
+
+<!-- CTA BUTTON -->
+<li class="nav-item ms-3">
+    <a href="/logout" class="btn btn-donate">Logout</a>
+</li>
+
+</ul>
+</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
+<div class="contact" id="contact">
+ 
+				<div class="container">
+					<!-- default heading -->
+					<div class="default-heading">
+						<!-- heading -->
+						<h2>Welcome to Blood Bank</h2>
+						<!-- paragraph -->
+						<p></p>
+					</div>
+					<!-- contact container -->
+					<div class="contact-container">	
+						<div class="row">
+						<div class="col-md-6">
+						
+								
+							<div id="map"></div>	
+								
+								<script type="text/javascript"
+      src="http://maps.google.com/maps/api/js?sensor=false&key=AIzaSyAzfJHU7mKkVKW9nTVPymNY-0emhlP-0DQ&v=3.21.5a&libraries=drawing&signed_in=true&libraries=places,drawing"></script>
+	  
+	<script language="javascript">
+	
+		 var locations = [
+		{% for rs in data4 %}
+		
+      ['{{rs[2]}}', {{rs[0]}}, {{rs[1]}}, 4],
+	  	
+		{% endfor %}
+      /*['Coogee Beach', -33.923036, 151.259052, 5],
+      ['Cronulla Beach', -34.028249, 151.157507, 3],
+      ['Manly Beach', -33.80010128657071, 151.28747820854187, 2],
+      ['Maroubra Beach', -33.950198, 151.259302, 1]*/
+    ];
+	
+	
+	var locations1 = [
+		{% for rs1 in data5 %}
+		
+      ['{{rs1[4]}}-{{rs1[5]}}, {{rs1[2]}} {{rs1[3]}}', {{rs1[0]}}, {{rs1[1]}}, 4],
+	  	
+		{% endfor %}
+      
+    ];
+	
+	var locations2 = [
+		{% for rs2 in data6 %}
+		
+      ['{{rs2[4]}}-{{rs2[5]}} (Accepted), <br>{{rs2[2]}} {{rs2[3]}}', {{rs2[0]}}, {{rs2[1]}}, 4],
+	  	
+		{% endfor %}
+      
+    ];
+	
+	var locations3 = [
+		{% for rs3 in data7 %}
+		
+      ['{{rs3[4]}}-{{rs3[5]}} (Rejected), <br>{{rs3[2]}} {{rs3[3]}}', {{rs3[0]}}, {{rs3[1]}}, 4],
+	  	
+		{% endfor %}
+      
+    ];
+	
+	var map = new google.maps.Map(document.getElementById('map'), {
+      zoom: 10,
+      center: new google.maps.LatLng({{latt}}, {{lonn}}),
+      mapTypeId: google.maps.MapTypeId.ROADMAP
+    });
+
+    var infowindow = new google.maps.InfoWindow();
+
+    var marker, i;
+
+    for (i = 0; i < locations.length; i++) { 
+      marker = new google.maps.Marker({
+        position: new google.maps.LatLng(locations[i][1], locations[i][2]),
+        map: map
+      });
+//marker.setIcon('http://maps.google.com/mapfiles/ms/icons/green-dot.png');
+      google.maps.event.addListener(marker, 'click', (function(marker, i) {
+        return function() {
+          infowindow.setContent(locations[i][0]);
+          infowindow.open(map, marker);
+        }
+      })(marker, i));
+    }
+	//////////////////
+	for (i = 0; i < locations1.length; i++) { 
+      marker = new google.maps.Marker({
+        position: new google.maps.LatLng(locations1[i][1], locations1[i][2]),
+        map: map
+      });
+marker.setIcon('../static/img/orange-dot.png');
+      google.maps.event.addListener(marker, 'click', (function(marker, i) {
+        return function() {
+          infowindow.setContent(locations1[i][0]);
+          infowindow.open(map, marker);
+        }
+      })(marker, i));
+    }
+	////
+	 for (i = 0; i < locations2.length; i++) { 
+      marker = new google.maps.Marker({
+        position: new google.maps.LatLng(locations2[i][1], locations2[i][2]),
+        map: map
+      });
+marker.setIcon('../static/img/green-dot.png');
+      google.maps.event.addListener(marker, 'click', (function(marker, i) {
+        return function() {
+          infowindow.setContent(locations2[i][0]);
+          infowindow.open(map, marker);
+        }
+      })(marker, i));
+    }
+	//////////
+	 for (i = 0; i < locations3.length; i++) { 
+      marker = new google.maps.Marker({
+        position: new google.maps.LatLng(locations3[i][1], locations3[i][2]),
+        map: map
+      });
+marker.setIcon('../static/img/yellow-dot.png');
+      google.maps.event.addListener(marker, 'click', (function(marker, i) {
+        return function() {
+          infowindow.setContent(locations3[i][0]);
+          infowindow.open(map, marker);
+        }
+      })(marker, i));
+    }
+	//////////////////////
+		</script>
+								
+								
+							</div>
+							<div class="col-md-6">
+								<!-- heading -->
+								<h3>Donor Status</h3>
+								{% if msg=="ok" %}
+                <script>
+                setTimeout(function(){
+                    alert("Blood Donated");
+                    window.location.href="/hos_donorst?sid={{sid}}";
+                }, 100);
+                </script>
+                {% endif %}
+								<form role="form" id="contactForm" method="post">
+								
+								<p>&nbsp;</p>
+								<div class="row">
+									<div class="col-md-12">
+									
+									  <table width="90%" border="0" cellpadding="5" cellspacing="0">
+                                        <tr>
+                                          <th width="25%" class="bor">S.No</th>
+                                          <th width="22%" class="bor">Donor</th>
+                                          <th width="19%" class="bor">Mobile No. </th>
+                                          <th width="34%" class="bor">Status</th>
+                                        </tr>
+										{% for rs in data2 %}
+                                        <tr>
+                                          <td class="bor">
+                                          {{loop.index}}</td>
+                                          <td class="bor">{{rs[9]}}</td>
+                                          <td class="bor">{{rs[13]}}</td>
+                                          <td class="bor">
+										  {% if rs[5]==1 %}
+										  
+										  <a href="/hos_donorst?act=donate&sid={{sid}}&rid={{rs[0]}}">Donate Blood</a>
+                      <button type="button"
+                      onclick="openTracking('{{rs[19] or 0}}','{{rs[20] or 0}}')">
+                      Track
+                      </button>
+                                              
+
+										  {% elif rs[5]==3 %}
+										  Blood Donated on {{rs[6]}}
+										  <br><a href="static/upload/C{{rs[0]}}.jpg" target="_blank">Certificate</a>
+										  
+										  {% elif rs[5]==2 %}
+										  
+										  Rejected
+										  
+										  {% else %}
+										  
+										  Wait for Response
+										  
+										  {% endif %}
+										  
+										   </td>
+                                        </tr>
+                                       {% endfor %}
+                                      </table>
+									  
+									</div>
+								</div>
+								<p>&nbsp;</p>
+								
+								</form>
+							</div>
+							<div class="col-md-4">
+								
+							</div>
+							
+						</div>
+					</div>
+				</div>
+			</div>
+
+<footer class="footer">
+
+<div class="container">
+
+<hr>
+
+<p class="text-center mb-0">
+ Smart Blood Bank | Save Lives ❤️
+</p>
+
+</div>
+
+</footer>
+
+<!-- TRACK MODAL -->
+<div id="trackModal" class="track-modal" style="display:none;">
+  <div class="track-content">
+
+    <span class="close-btn" onclick="closeTracking()">&times;</span>
+
+    <h4 class="text-danger">🚑 Live Donor Tracking</h4>
+
+    <div id="liveMap" style="width:100%; height:400px;"></div>
+
+  </div>
+</div>
+
+
+<script>
+
+// use different names (avoid conflict)
+let trackingMap;
+let donorMarker;
+let hospitalMarker;
+let routeLine;
+let moveInterval;
+
+const hospital = {
+    lat: {{latt}},
+    lng: {{lonn}}
+};
+
+window.openTracking = function(dlat, dlon) {
+
+    // fix NaN issue
+    let lat = parseFloat(dlat);
+    let lng = parseFloat(dlon);
+
+    if (isNaN(lat) || isNaN(lng)) {
+        alert("Invalid donor location");
+        return;
+    }
+
+    document.getElementById("trackModal").style.display = "block";
+
+    let donor = { lat: lat, lng: lng };
+
+    setTimeout(() => {
+
+        // ✅ NEW map variable (no conflict)
+        trackingMap = new google.maps.Map(document.getElementById("liveMap"), {
+            zoom: 13,
+            center: donor
+        });
+
+        donorMarker = new google.maps.Marker({
+            position: donor,
+            map: trackingMap
+        });
+
+        hospitalMarker = new google.maps.Marker({
+            position: hospital,
+            map: trackingMap
+        });
+
+        routeLine = new google.maps.Polyline({
+            path: [donor, hospital],
+            strokeColor: "#b30000",
+            strokeWeight: 4
+        });
+
+        routeLine.setMap(trackingMap);
+
+        animateMovement(donor);
+
+    }, 300);
+};
+
+
+// ✅ GLOBAL FUNCTION
+window.animateMovement = function(start) {
+
+    let steps = 60;
+
+    let latStep = (hospital.lat - start.lat) / steps;
+    let lngStep = (hospital.lng - start.lng) / steps;
+
+    let currentLat = start.lat;
+    let currentLng = start.lng;
+
+    let count = 0;
+
+    moveInterval = setInterval(() => {
+
+        if (count >= steps) {
+            clearInterval(moveInterval);
+            return;
+        }
+
+        currentLat += latStep;
+        currentLng += lngStep;
+
+        let newPos = { lat: currentLat, lng: currentLng };
+
+        donorMarker.setPosition(newPos);
+        trackingMap.panTo(newPos);
+
+        routeLine.setPath([newPos, hospital]);
+
+        count++;
+
+    }, 200);
+};
+
+
+window.closeTracking = function() {
+    document.getElementById("trackModal").style.display = "none";
+
+    if (moveInterval) {
+        clearInterval(moveInterval);
+    }
+};
+
+</script>
+
+<!-- JS -->
+ 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

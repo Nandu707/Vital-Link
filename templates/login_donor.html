@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Blood Bank</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="../static/css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top premium-navbar">
+<div class="container">
+
+<!-- LOGO -->
+<a class="navbar-brand d-flex align-items-center" href="/">
+    <span class="logo-icon">🩸</span>
+    <span class="logo-text ms-2">Blood Bank</span>
+</a>
+
+<!-- TOGGLER -->
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+<!-- MENU -->
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto align-items-center">
+
+<li class="nav-item">
+    <a href="/" class="nav-link">Home</a>
+</li>
+
+<li class="nav-item">
+    <a href="/login_donor" class="nav-link active">Donor</a>
+</li>
+
+<li class="nav-item">
+    <a href="/login_hos" class="nav-link">Hospital</a>
+</li>
+
+<li class="nav-item">
+    <a href="/login" class="nav-link">Admin</a>
+</li>
+
+<!-- CTA BUTTON -->
+<li class="nav-item ms-3">
+    <a href="/login_donor" class="btn btn-donate">Donate Now</a>
+</li>
+
+</ul>
+</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="login-section">
+<div class="container">
+
+<div class="row align-items-center justify-content-center">
+
+<!-- LEFT SIDE (NEW CONTENT MODULE) -->
+<div class="col-md-6 mb-4 mb-md-0">
+
+<div class="donor-left-panel p-4">
+
+<h2 class="login-title mb-3">Donate Blood, Save Lives ❤️</h2>
+
+<p class="text-muted">
+Join our donor network and help patients in need. Your contribution can make a life-saving difference.
+</p>
+
+<!-- FEATURES -->
+<div class="mt-4">
+
+<div class="donor-feature">
+<i class="fas fa-heart"></i>
+<span>Help Save Lives</span>
+</div>
+
+<div class="donor-feature">
+<i class="fas fa-users"></i>
+<span>Join Trusted Community</span>
+</div>
+
+<div class="donor-feature">
+<i class="fas fa-bell"></i>
+<span>Get Emergency Alerts</span>
+</div>
+
+</div>
+
+<!-- INFO BOX -->
+<div class="donor-info-box mt-4">
+<p><i class="fas fa-tint"></i> One donation can save up to 3 lives</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT SIDE (LOGIN FORM) -->
+<div class="col-md-5">
+<div class="login-card">
+
+<!-- ICON -->
+<div class="login-icon text-center mb-3">
+<i class="fas fa-heartbeat"></i>
+</div>
+
+<h3 class="login-title text-center">Donor Login</h3>
+<p class="text-muted text-center mb-4">Access your dashboard securely</p>
+
+{% if act=="wrong" %}
+<div class="alert alert-danger text-center">Invalid User!</div>
+{% endif %}
+
+<form method="post">
+
+<div class="mb-3 input-group-custom">
+<i class="fas fa-user"></i>
+<input type="text" name="uname" placeholder="Enter Donor ID" required>
+</div>
+
+<div class="mb-3 input-group-custom">
+<i class="fas fa-lock"></i>
+<input type="password" name="pass" placeholder="Enter Password" required>
+</div>
+
+<button type="submit" name="btn" class="btn btn-login w-100">
+Login Now
+</button>
+
+</form>
+
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<footer class="footer">
+
+<div class="container">
+
+<hr>
+
+<p class="text-center mb-0">
+ Smart Blood Bank | Save Lives ❤️
+</p>
+
+</div>
+
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
